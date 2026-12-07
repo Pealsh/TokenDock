@@ -1,0 +1,17 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# TokenDock
+TokenDock.xcodeproj/
+DerivedData/
+build/
+.DS_Store
+
+# Release build for measuring / shipping (scripts/build-release.sh)
+build-release/
+
+# Owner's local signing (Task 5) — never commit a real Team ID
+Config/Signing.local.xcconfig
+
+# Release zips (scripts/make-release.sh)
+dist/
