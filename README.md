@@ -4,7 +4,11 @@
 
 <h1 align="center">TokenDock</h1>
 
-<p align="center">Claude Code と Codex CLI のプラン上限の残りを、画面の端にリングで表示する常駐アプリ。</p>
+<p align="center">
+  <strong>ドパドパ進めたいバイブコーダーへ。</strong><br>
+  Claude Code と Codex CLI の残り使用枠と、今月使ったトークン数を画面の端に。<br>
+  別タブに切り替えたり、確認のたびにアプリを開いたりせず、コードを書きながらチラ見できます。
+</p>
 
 <p align="center">
   <a href="https://github.com/Pealsh/TokenDock/releases/download/v1.0.1/TokenDock-1.0.1.zip"><strong>macOS アプリをダウンロード / Download for macOS</strong></a>
@@ -111,6 +115,8 @@ git push origin public:main     # 持ち主が自分の判断で実行する
 ## English
 
 ### Features
+
+For vibe coders on a roll. See your remaining Claude Code and Codex CLI quota and this month’s token usage at the edge of your screen, without switching tabs or opening another app window.
 
 - Shows the remaining plan quota for Claude Code and Codex CLI (5-hour window, weekly window, etc.) as rings on a Liquid Glass bar docked to an edge of the screen (top, bottom, left, or right)
 - Shows tokens used so far this month
