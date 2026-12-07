@@ -6,7 +6,10 @@ final class DockLayoutTests: XCTestCase {
     let screenFrame = CGRect(x: 0, y: 0, width: 1440, height: 875)
 
     func test_length() {
-        XCTAssertEqual(DockLayout.length(slotCount: 3), 16 * 2 + 3 * 72 + 2 * 8)
+        let padding: CGFloat = 16 * 2
+        let slots: CGFloat = 3 * 72
+        let gaps: CGFloat = 2 * 8
+        XCTAssertEqual(DockLayout.length(slotCount: 3), padding + slots + gaps)
         XCTAssertEqual(DockLayout.length(slotCount: 0), 200)
     }
 
