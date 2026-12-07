@@ -7,7 +7,8 @@
 <p align="center">
   <strong>ドパドパ進めたいバイブコーダーへ。</strong><br>
   Claude Code と Codex CLI の残り使用枠と、今月使ったトークン数を画面の端に。<br>
-  別タブに切り替えたり、確認のたびにアプリを開いたりせず、コードを書きながらチラ見できます。
+  プロンプトを流したら、YouTube や X を見たり、ネットサーフィンしたりしながらチラ見。<br>
+  使用量を確認するために、別タブやアプリを開く手間はありません。
 </p>
 
 <p align="center">
@@ -116,7 +117,7 @@ git push origin public:main     # 持ち主が自分の判断で実行する
 
 ### Features
 
-For vibe coders on a roll. See your remaining Claude Code and Codex CLI quota and this month’s token usage at the edge of your screen, without switching tabs or opening another app window.
+Send a prompt, then watch YouTube, scroll X, or browse the web. You can glance at your remaining Claude Code and Codex CLI quota and this month’s token usage at the edge of your screen without switching tabs or opening another app.
 
 - Shows the remaining plan quota for Claude Code and Codex CLI (5-hour window, weekly window, etc.) as rings on a Liquid Glass bar docked to an edge of the screen (top, bottom, left, or right)
 - Shows tokens used so far this month
