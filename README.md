@@ -6,6 +6,11 @@
 
 <p align="center">Claude Code と Codex CLI のプラン上限の残りを、画面の端にリングで表示する常駐アプリ。</p>
 
+<p align="center">
+  <a href="https://github.com/Pealsh/TokenDock/releases/download/v1.0.0/TokenDock-1.0.0.zip"><strong>macOS アプリをダウンロード / Download for macOS</strong></a>
+  <br>v1.0.0 · macOS 26 以上 / macOS 26 or later
+</p>
+
 ---
 
 ## 日本語
@@ -26,9 +31,7 @@
 
 ### インストール
 
-#### Releases から（推奨）
-
-1. [Releases](https://github.com/Pealsh/TokenDock/releases) から最新の `TokenDock-<version>.zip` をダウンロードして展開する
+1. [TokenDock-1.0.0.zip](https://github.com/Pealsh/TokenDock/releases/download/v1.0.0/TokenDock-1.0.0.zip) をダウンロードして、ダブルクリックで展開する
 2. `TokenDock.app` を「アプリケーション」フォルダへドラッグする
 3. 初回起動時、未署名アプリとして止められることがある（macOS 26 の Gatekeeper）。その場合:
    - いったん閉じて、**システム設定 › プライバシーとセキュリティ** を開く
@@ -37,17 +40,20 @@
 
 配布物は ad-hoc 署名で、Apple の公証を受けていません。画面の例は [Apple の Gatekeeper ガイド](https://support.apple.com/ja-jp/102445) を参照してください。
 
-#### ソースからビルド
+ほかのバージョンは [Releases](https://github.com/Pealsh/TokenDock/releases) にあります。
 
-Xcode 26 以上と [XcodeGen](https://github.com/yonaskolb/XcodeGen) が必要です。
+<details>
+<summary>開発者向け：ソースからビルド</summary>
+
+Xcode 26 以上と [XcodeGen](https://github.com/yonaskolb/XcodeGen) を用意し、ソースのルートで実行します。
 
 ```bash
-git clone https://github.com/Pealsh/TokenDock.git
-cd TokenDock
 scripts/install.sh
 ```
 
 `~/Applications/TokenDock.app` にインストールされ、起動する。インストール先を変えたい場合は `scripts/install.sh --prefix <dir>` を使う。
+
+</details>
 
 ### 使い方
 
@@ -119,9 +125,7 @@ git push origin public:main     # 持ち主が自分の判断で実行する
 
 ### Install
 
-#### From Releases (recommended)
-
-1. Download the latest `TokenDock-<version>.zip` from [Releases](https://github.com/Pealsh/TokenDock/releases) and unzip it
+1. Download [TokenDock-1.0.0.zip](https://github.com/Pealsh/TokenDock/releases/download/v1.0.0/TokenDock-1.0.0.zip) and double-click it to unzip
 2. Drag `TokenDock.app` into your Applications folder
 3. On first launch, macOS 26's Gatekeeper may block it as an unsigned app. If so:
    - Close the dialog and open **System Settings › Privacy & Security**
@@ -130,17 +134,20 @@ git push origin public:main     # 持ち主が自分の判断で実行する
 
 The release build uses ad-hoc signing and is not notarized. See the screenshot in [Apple's Gatekeeper guide](https://support.apple.com/en-us/102445).
 
-#### Build from source
+See [Releases](https://github.com/Pealsh/TokenDock/releases) for other versions.
 
-Requires Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+<details>
+<summary>For developers: build from source</summary>
+
+With Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) installed, run this from the source directory:
 
 ```bash
-git clone https://github.com/Pealsh/TokenDock.git
-cd TokenDock
 scripts/install.sh
 ```
 
 This installs to `~/Applications/TokenDock.app` and launches it. Use `scripts/install.sh --prefix <dir>` to install elsewhere.
+
+</details>
 
 ### Usage
 
