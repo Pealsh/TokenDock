@@ -13,7 +13,7 @@ struct DisplayTab: View {
             // all: there's nothing to show/hide for a service TokenDock
             // isn't reading (same rule the old menu followed).
             ForEach(GaugeID.allCases.filter { !settings.disabledProviders.contains($0.provider) }, id: \.self) { id in
-                Toggle(GaugeNaming.menuTitle(for: id, slots: store.slots), isOn: gaugeBinding(id))
+                Toggle(settings.language.text(GaugeNaming.menuTitle(for: id, slots: store.slots)), isOn: gaugeBinding(id))
             }
 
             if !settings.disabledProviders.contains(.claude) {

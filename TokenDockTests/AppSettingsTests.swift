@@ -18,6 +18,14 @@ final class AppSettingsTests: XCTestCase {
         XCTAssertEqual(settings.launchAtLogin, false)
     }
 
+    func test_language_defaults_to_english_and_remembers_japanese() {
+        let defaults = makeDefaults()
+        let settings = AppSettings(defaults: defaults, loginItemStatus: { false })
+        XCTAssertEqual(settings.language, .english)
+        settings.language = .japanese
+        XCTAssertEqual(AppSettings(defaults: defaults, loginItemStatus: { false }).language, .japanese)
+    }
+
     func test_persists() {
         let defaults = makeDefaults()
         let settings = AppSettings(defaults: defaults)

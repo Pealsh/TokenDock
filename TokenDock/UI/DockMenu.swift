@@ -12,6 +12,7 @@ enum DockMenu {
         claudeApiSkipUntil: Date? = nil,
         codexApiSkipUntil: Date? = nil,
         now: Date = Date(),
+        language: AppLanguage = .japanese,
         loginFailed: Bool = false,
         login: @escaping (Provider) -> Void,
         retryClaude: @escaping () -> Void = {},
@@ -22,7 +23,7 @@ enum DockMenu {
         let menu = NSMenu()
 
         if loginFailed {
-            menu.addItem(infoItem(title: "ログインの起動に失敗しました"))
+            menu.addItem(infoItem(title: language.text("ログインの起動に失敗しました")))
         }
         for item in connectionItems(
             claudeConnection: claudeConnection,
@@ -30,6 +31,7 @@ enum DockMenu {
             claudeApiSkipUntil: claudeApiSkipUntil,
             codexApiSkipUntil: codexApiSkipUntil,
             now: now,
+            language: language,
             login: login,
             retryClaude: retryClaude
         ) {
@@ -37,12 +39,12 @@ enum DockMenu {
         }
         menu.addItem(.separator())
 
-        menu.addItem(settingsItem(action: openSettings))
-        menu.addItem(plainItem(title: "今すぐ更新", action: refreshNow))
+        menu.addItem(settingsItem(language: language, action: openSettings))
+        menu.addItem(plainItem(title: language.text("今すぐ更新"), action: refreshNow))
 
         menu.addItem(.separator())
 
-        menu.addItem(plainItem(title: "終了", action: quit))
+        menu.addItem(plainItem(title: language.text("終了"), action: quit))
 
         return menu
     }
@@ -58,6 +60,7 @@ enum DockMenu {
         claudeApiSkipUntil: Date? = nil,
         codexApiSkipUntil: Date? = nil,
         now: Date = Date(),
+        language: AppLanguage = .japanese,
         login: @escaping (Provider) -> Void,
         retryClaude: @escaping () -> Void
     ) {
@@ -71,6 +74,7 @@ enum DockMenu {
             claudeApiSkipUntil: claudeApiSkipUntil,
             codexApiSkipUntil: codexApiSkipUntil,
             now: now,
+            language: language,
             login: login,
             retryClaude: retryClaude
         )
@@ -93,21 +97,22 @@ enum DockMenu {
         claudeApiSkipUntil: Date? = nil,
         codexApiSkipUntil: Date? = nil,
         now: Date = Date(),
+        language: AppLanguage = .japanese,
         login: @escaping (Provider) -> Void,
         retryClaude: @escaping () -> Void
     ) -> [NSMenuItem] {
         var items = [
-            infoItem(title: claudeConnection.infoLine(provider: .claude, now: now, apiSkipUntil: claudeApiSkipUntil)),
-            infoItem(title: codexConnection.infoLine(provider: .codex, now: now, apiSkipUntil: codexApiSkipUntil))
+            infoItem(title: claudeConnection.infoLine(provider: .claude, now: now, apiSkipUntil: claudeApiSkipUntil, language: language)),
+            infoItem(title: codexConnection.infoLine(provider: .codex, now: now, apiSkipUntil: codexApiSkipUntil, language: language))
         ]
         if claudeConnection == .keychainDenied || claudeConnection == .error(.http(401)) {
-            items.append(plainItem(title: "Claude の取得を再試行", action: retryClaude))
+            items.append(plainItem(title: language.text("Claude の取得を再試行"), action: retryClaude))
         }
         if claudeConnection != .connected {
-            items.append(plainItem(title: "Claude にログイン…") { login(.claude) })
+            items.append(plainItem(title: language.text("Claude にログイン…")) { login(.claude) })
         }
         if codexConnection != .connected {
-            items.append(plainItem(title: "Codex にログイン…") { login(.codex) })
+            items.append(plainItem(title: language.text("Codex にログイン…")) { login(.codex) })
         }
         for item in items { item.tag = connectionTag }
         return items
@@ -120,8 +125,8 @@ enum DockMenu {
     /// `OpenSettingsAction` it captured from the dock bar's own view's
     /// environment — there's no AppKit-level API to open a `Settings`
     /// scene directly, so the action has to come from a live SwiftUI view.
-    private static func settingsItem(action: @escaping () -> Void) -> NSMenuItem {
-        let item = plainItem(title: "設定…", action: action)
+    private static func settingsItem(language: AppLanguage, action: @escaping () -> Void) -> NSMenuItem {
+        let item = plainItem(title: language.text("設定…"), action: action)
         item.keyEquivalent = ","
         return item
     }

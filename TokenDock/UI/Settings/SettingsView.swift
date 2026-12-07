@@ -20,22 +20,7 @@ struct SettingsView: View {
 
     var body: some View {
         if let settings = appDelegate.settings, let store = appDelegate.store, let accounts = appDelegate.accounts {
-            TabView(selection: $selection) {
-                GeneralTab()
-                    .tabItem { Label("一般", systemImage: "gearshape") }
-                    .tag(SettingsTab.general)
-                DisplayTab()
-                    .tabItem { Label("表示", systemImage: "eye") }
-                    .tag(SettingsTab.display)
-                AccountsTab()
-                    .tabItem { Label("アカウント", systemImage: "person.crop.circle") }
-                    .tag(SettingsTab.accounts)
-            }
-            .environmentObject(settings)
-            .environmentObject(store)
-            .environmentObject(accounts)
-            .frame(width: 420)
-            .fixedSize(horizontal: false, vertical: true)
+            SettingsTabs(settings: settings, store: store, accounts: accounts, selection: $selection)
         } else {
             ProgressView()
                 .frame(width: 420, height: 200)
@@ -51,5 +36,32 @@ struct SettingsView: View {
         }
         #endif
         return .general
+    }
+}
+
+
+private struct SettingsTabs: View {
+    @ObservedObject var settings: AppSettings
+    let store: UsageStore
+    let accounts: AccountsModel
+    @Binding var selection: SettingsTab
+
+    var body: some View {
+        TabView(selection: $selection) {
+            GeneralTab()
+                .tabItem { Label(settings.language.text("一般"), systemImage: "gearshape") }
+                .tag(SettingsTab.general)
+            DisplayTab()
+                .tabItem { Label(settings.language.text("表示"), systemImage: "eye") }
+                .tag(SettingsTab.display)
+            AccountsTab()
+                .tabItem { Label(settings.language.text("アカウント"), systemImage: "person.crop.circle") }
+                .tag(SettingsTab.accounts)
+        }
+        .environmentObject(settings)
+        .environmentObject(store)
+        .environmentObject(accounts)
+        .frame(width: 420)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

@@ -36,18 +36,18 @@ struct AccountRow: View {
             actionButton
 
             Menu {
-                Button("CLI からもログアウト…") { showingLogoutConfirm = true }
+                Button(settings.language.text("CLI からもログアウト…")) { showingLogoutConfirm = true }
             } label: {
                 Text("…")
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
         }
-        .alert("CLI からもログアウトしますか？", isPresented: $showingLogoutConfirm) {
-            Button("ログアウト", role: .destructive) { accounts.logoutCLI(provider) }
-            Button("キャンセル", role: .cancel) {}
+        .alert(settings.language.text("CLI からもログアウトしますか？"), isPresented: $showingLogoutConfirm) {
+            Button(settings.language.text("ログアウト"), role: .destructive) { accounts.logoutCLI(provider) }
+            Button(settings.language.text("キャンセル"), role: .cancel) {}
         } message: {
-            Text(provider.logoutConfirmMessage)
+            Text(provider.logoutConfirmMessage(language: settings.language))
         }
     }
 
@@ -58,13 +58,13 @@ struct AccountRow: View {
             switch phase {
             case .waitingForLogin:
                 ProgressView().controlSize(.mini)
-                Text("ログイン待ち…")
+                Text(settings.language.text("ログイン待ち…"))
             case .justConnected:
-                Text("✓ 接続しました")
+                Text(settings.language.text("✓ 接続しました"))
             case .loginTimedOut:
-                Text("ログインが確認できませんでした")
+                Text(settings.language.text("ログインが確認できませんでした"))
             case .idle:
-                Text(isDisabled ? "切断中" : connection.title)
+                Text(settings.language.text(isDisabled ? "切断中" : connection.title))
             }
         }
         .foregroundStyle(.secondary)
@@ -72,7 +72,8 @@ struct AccountRow: View {
 
     private var secondaryDetail: String? {
         guard case .idle = phase, !isDisabled else { return nil }
-        return connection.secondaryDetail()
+        let retryUntil = provider == .claude ? store.claudeApiSkipUntil : store.codexApiSkipUntil
+        return connection.secondaryDetail(apiSkipUntil: retryUntil, language: settings.language)
     }
 
     private var dotColor: Color {
@@ -96,16 +97,16 @@ struct AccountRow: View {
         case .waitingForLogin:
             EmptyView()
         case .justConnected:
-            Button("切断") { accounts.disconnect(provider) }
+            Button(settings.language.text("切断")) { accounts.disconnect(provider) }
         case .loginTimedOut:
-            Button("もう一度") { accounts.login(provider) }
+            Button(settings.language.text("もう一度")) { accounts.login(provider) }
         case .idle:
             if isDisabled {
-                Button("再接続") { accounts.reconnect(provider) }
+                Button(settings.language.text("再接続")) { accounts.reconnect(provider) }
             } else if connection == .connected {
-                Button("切断") { accounts.disconnect(provider) }
+                Button(settings.language.text("切断")) { accounts.disconnect(provider) }
             } else {
-                Button("ログイン") { accounts.login(provider) }
+                Button(settings.language.text("ログイン")) { accounts.login(provider) }
             }
         }
     }

@@ -7,8 +7,8 @@
 <p align="center">Claude Code と Codex CLI のプラン上限の残りを、画面の端にリングで表示する常駐アプリ。</p>
 
 <p align="center">
-  <a href="https://github.com/Pealsh/TokenDock/releases/download/v1.0.0/TokenDock-1.0.0.zip"><strong>macOS アプリをダウンロード / Download for macOS</strong></a>
-  <br>v1.0.0 · macOS 26 以上 / macOS 26 or later
+  <a href="https://github.com/Pealsh/TokenDock/releases/download/v1.0.1/TokenDock-1.0.1.zip"><strong>macOS アプリをダウンロード / Download for macOS</strong></a>
+  <br>v1.0.1 · macOS 26 以上 / macOS 26 or later
 </p>
 
 ---
@@ -31,7 +31,7 @@
 
 ### インストール
 
-1. [TokenDock-1.0.0.zip](https://github.com/Pealsh/TokenDock/releases/download/v1.0.0/TokenDock-1.0.0.zip) をダウンロードして、ダブルクリックで展開する
+1. [TokenDock-1.0.1.zip](https://github.com/Pealsh/TokenDock/releases/download/v1.0.1/TokenDock-1.0.1.zip) をダウンロードして、ダブルクリックで展開する
 2. `TokenDock.app` を「アプリケーション」フォルダへドラッグする
 3. 初回起動時、未署名アプリとして止められることがある（macOS 26 の Gatekeeper）。その場合:
    - いったん閉じて、**システム設定 › プライバシーとセキュリティ** を開く
@@ -57,6 +57,7 @@ scripts/install.sh
 
 ### 使い方
 
+- アプリの表示言語は初期状態で英語です。**Settings… → General → Language** で **日本語** に切り替えられます。初回案内の最初のページでも選べます。
 - 起動すると初回の案内が出る。Claude・Codex へのログイン状態を確認し、必要ならログインする
 - ログイン確認でキーチェーンのダイアログが出たら、ログインパスワードを入れて **「常に許可」** を押す（毎回聞かれるのを防ぐため）
 - バーを右クリックすると設定を開ける（メニューバーアイコンはない）。Finder や Spotlight から起動中の TokenDock をもう一度開いても設定が開く
@@ -125,7 +126,7 @@ git push origin public:main     # 持ち主が自分の判断で実行する
 
 ### Install
 
-1. Download [TokenDock-1.0.0.zip](https://github.com/Pealsh/TokenDock/releases/download/v1.0.0/TokenDock-1.0.0.zip) and double-click it to unzip
+1. Download [TokenDock-1.0.1.zip](https://github.com/Pealsh/TokenDock/releases/download/v1.0.1/TokenDock-1.0.1.zip) and double-click it to unzip
 2. Drag `TokenDock.app` into your Applications folder
 3. On first launch, macOS 26's Gatekeeper may block it as an unsigned app. If so:
    - Close the dialog and open **System Settings › Privacy & Security**
@@ -151,6 +152,7 @@ This installs to `~/Applications/TokenDock.app` and launches it. Use `scripts/in
 
 ### Usage
 
+- The app starts in English. Choose **日本語** under **Settings… → General → Language**, or on the first setup screen, to switch to Japanese.
 - On first launch, an onboarding flow checks your Claude/Codex login status and helps you log in if needed
 - If a Keychain prompt appears, enter your login password and click **"Always Allow"** so you aren't asked again
 - Right-click the bar to open Settings (there's no menu bar icon). Reopening the already-running app from Finder or Spotlight also opens Settings

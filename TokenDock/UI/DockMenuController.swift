@@ -8,6 +8,7 @@ import Combine
 @MainActor
 final class DockMenuController {
     private let store: UsageStore
+    private let settings: AppSettings
     private var cancellables: Set<AnyCancellable> = []
     /// The menu last handed out. `NSMenu.popUpContextMenu` holds it only
     /// while it's open, so this goes `nil` once it closes.
@@ -18,7 +19,8 @@ final class DockMenuController {
     /// `OpenSettingsAction` it captured from the dock bar's own view.
     var openSettingsAction: () -> Void = {}
 
-    init(store: UsageStore) {
+    init(store: UsageStore, settings: AppSettings) {
+        self.settings = settings
         self.store = store
     }
 
@@ -40,6 +42,7 @@ final class DockMenuController {
             codexConnection: store.codexConnection,
             claudeApiSkipUntil: store.claudeApiSkipUntil,
             codexApiSkipUntil: store.codexApiSkipUntil,
+            language: settings.language,
             loginFailed: loginLaunchFailed,
             login: { [weak self] in self?.login($0) },
             retryClaude: { [weak self] in self?.retryClaude() },
@@ -66,6 +69,7 @@ final class DockMenuController {
             codexConnection: codex,
             claudeApiSkipUntil: store.claudeApiSkipUntil,
             codexApiSkipUntil: store.codexApiSkipUntil,
+            language: settings.language,
             login: { [weak self] in self?.login($0) },
             retryClaude: { [weak self] in self?.retryClaude() }
         )

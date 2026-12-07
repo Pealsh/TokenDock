@@ -81,7 +81,7 @@ pkill -x TokenDock; open <表示されたパス>
 3. **使用量 API への問い合わせは控えめに**: Claude 5 分ごと、429 は指数バックオフ（最大 60 分）。テストで本物のネットワーク・キーチェーン・`~/.claude`・`~/.codex` に触れない
 4. **スクリーンショット**: 画面全体や範囲指定で撮らない（ユーザーの別の画面が写る）。自分のウィンドウだけをウィンドウ ID で撮る: `CGWindowListCopyWindowInfo` で TokenDock のウィンドウ番号を取り、`screencapture -x -o -l <id> <file>`
 5. **git**: ブランチ `feat/tokendock` で作業。**push しない**（ユーザーが自分でする）。コミットは小さく、日本語のメッセージ
-6. UI の文言は日本語（Token 枠のラベルなど一部は英語。仕様に従う）
+6. UI は英語が初期設定。一般タブと初回案内で日本語に切り替えられる。UI 文言を追加するときは英語と日本語を用意する（Token 枠のラベルなど、共通表記は仕様に従う）
 7. 個人情報（メールアドレス・Apple の Team ID）をコミットしない。署名の個人設定は `Config/Signing.local.xcconfig`（gitignore、Task 5 で導入）に置く
 
 ## 続きを始める手順

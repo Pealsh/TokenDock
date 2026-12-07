@@ -3,6 +3,26 @@ import XCTest
 
 @MainActor
 final class DockMenuTests: XCTestCase {
+    func test_english_menu_localizes_actions_and_connection_status() {
+        let now = Date(timeIntervalSince1970: 1_000)
+        let menu = DockMenu.build(
+            claudeConnection: .error(.http(429)),
+            codexConnection: .connected,
+            claudeApiSkipUntil: now.addingTimeInterval(61),
+            now: now,
+            language: .english,
+            login: { _ in },
+            openSettings: {},
+            refreshNow: {},
+            quit: {}
+        )
+        XCTAssertEqual(menu.items[0].title, "Claude  △ Connection error (Rate limited · 2 min remaining)")
+        XCTAssertEqual(menu.items[1].title, "Codex  ● Connected")
+        XCTAssertTrue(menu.items.contains { $0.title == "Settings…" })
+        XCTAssertTrue(menu.items.contains { $0.title == "Refresh Now" })
+        XCTAssertTrue(menu.items.contains { $0.title == "Quit" })
+    }
+
     func topTitles(_ menu: NSMenu, count: Int) -> [String] {
         menu.items.prefix(count).map(\.title)
     }

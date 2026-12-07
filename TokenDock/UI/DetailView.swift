@@ -8,24 +8,25 @@ import SwiftUI
 struct DetailView: View {
     let slot: GaugeSlot
     let now: Date
+    let language: AppLanguage
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             if let gauge = slot.gauge {
-                Text(Self.usedText(gauge, title: slot.detailTitle, now: now))
+                Text(Self.usedText(gauge, title: slot.detailTitle, now: now, language: language))
                     .font(.headline)
                     .foregroundColor(.primary)
-                Text(Self.resetText(gauge, now: now, calendar: .current))
+                Text(Self.resetText(gauge, now: now, calendar: .current, language: language))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
-                Text(ResetFormatter.updatedAgo(gauge.updatedAt, now: now))
+                Text(ResetFormatter.updatedAgo(gauge.updatedAt, now: now, language: language))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             } else {
                 Text(slot.detailTitle)
                     .font(.headline)
                     .foregroundColor(.primary)
-                Text(slot.message ?? "")
+                Text(language.text(slot.message ?? ""))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
@@ -37,13 +38,13 @@ struct DetailView: View {
 
     /// "<title> 使用N%". Once the reset time has passed the stored value is
     /// stale (the window has been refilled), so it reads 使用0%.
-    static func usedText(_ gauge: Gauge, title: String, now: Date) -> String {
+    static func usedText(_ gauge: Gauge, title: String, now: Date, language: AppLanguage = .japanese) -> String {
         let used = now >= gauge.resetsAt ? 0 : Int(gauge.usedPercent.rounded())
-        return "\(title) 使用\(used)%"
+        return language.text("%@ 使用%ld%%", title, used)
     }
 
     /// The absolute reset time, or リセット済み once it has passed.
-    static func resetText(_ gauge: Gauge, now: Date, calendar: Calendar) -> String {
-        now >= gauge.resetsAt ? "リセット済み" : ResetFormatter.absolute(gauge.resetsAt, calendar: calendar)
+    static func resetText(_ gauge: Gauge, now: Date, calendar: Calendar, language: AppLanguage = .japanese) -> String {
+        now >= gauge.resetsAt ? language.text("リセット済み") : ResetFormatter.absolute(gauge.resetsAt, calendar: calendar, language: language)
     }
 }

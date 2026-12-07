@@ -26,9 +26,9 @@ final class DetailPanelController {
     /// Shows `content` next to slot `index` of a bar at `barFrame`, at the
     /// given `scale` (the bar's scale, 2026-12-07 addition): the panel's
     /// corner radius and its position relative to the bar both scale.
-    func show(_ content: DetailContent, now: Date, slotIndex index: Int, edge: DockEdge, barFrame: CGRect, scale: CGFloat = 1.0) {
+    func show(_ content: DetailContent, now: Date, slotIndex index: Int, edge: DockEdge, barFrame: CGRect, scale: CGFloat = 1.0, language: AppLanguage) {
         hoveredIndex = index
-        hostingView.rootView = DetailContainerView(content: content, now: now)
+        hostingView.rootView = DetailContainerView(content: content, now: now, language: language)
         glassView.cornerRadius = DockMetrics(scale: scale).detailCornerRadius
 
         let size = hostingView.fittingSize

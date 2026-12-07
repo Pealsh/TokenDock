@@ -44,7 +44,11 @@ extension Provider {
     /// The Accounts tab's "CLI からもログアウト…" confirmation text (spec §2,
     /// verbatim for Claude).
     var logoutConfirmMessage: String {
-        "\(cliDisplayName) からもログアウトします。ターミナルで使っている \(cliDisplayName) も使えなくなります。よろしいですか？"
+        logoutConfirmMessage(language: .japanese)
+    }
+
+    func logoutConfirmMessage(language: AppLanguage) -> String {
+        language.text("%1$@ からもログアウトします。ターミナルで使っている %1$@ も使えなくなります。よろしいですか？", cliDisplayName)
     }
 }
 

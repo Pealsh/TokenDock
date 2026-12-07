@@ -97,11 +97,12 @@ struct OnboardingView: View {
 
     private var introPage: some View {
         VStack(spacing: 16) {
-            Text("TokenDock とは")
+            Text(settings.language.text("TokenDock とは"))
                 .font(.title2).bold()
-            Text("Claude と Codex のプラン上限の残りを画面の端に表示します")
+            Text(settings.language.text("Claude と Codex のプラン上限の残りを画面の端に表示します"))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            LanguagePicker()
             barPreview
                 .padding(.top, 8)
         }
@@ -131,9 +132,9 @@ struct OnboardingView: View {
 
     private var accountsPage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("アカウント")
+            Text(settings.language.text("アカウント"))
                 .font(.title2).bold()
-            Text("見つかったサービスの状態です。ここからログインもできます。")
+            Text(settings.language.text("見つかったサービスの状態です。ここからログインもできます。"))
                 .fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 12) {
                 AccountRow(provider: .claude)
@@ -148,14 +149,14 @@ struct OnboardingView: View {
 
     private var keychainPage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("キーチェーンの確認について")
+            Text(settings.language.text("キーチェーンの確認について"))
                 .font(.title2).bold()
-            Text("確認が出たら、ログインのパスワードを入れて『常に許可』を押してください。トークンは保存せず、Anthropic の使用量 API の認証にだけ使います。")
+            Text(settings.language.text("確認が出たら、ログインのパスワードを入れて『常に許可』を押してください。トークンは保存せず、Anthropic の使用量 API の認証にだけ使います。"))
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Claude に接続") {
+            Button(settings.language.text("Claude に接続")) {
                 Task { await store.retryClaudeNow() }
             }
-            Text(store.claudeConnection.title)
+            Text(settings.language.text(store.claudeConnection.title))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -169,17 +170,17 @@ struct OnboardingView: View {
             dots
             Spacer()
             if let previous = page.previous {
-                Button("戻る") { page = previous }
+                Button(settings.language.text("戻る")) { page = previous }
             }
             if page.isLast {
-                Button("始める") {
+                Button(settings.language.text("始める")) {
                     settings.didOnboard = true
                     store.resumeClaudeIfDeferred()
                     onFinish()
                 }
                 .keyboardShortcut(.defaultAction)
             } else if let next = page.next {
-                Button("次へ") { page = next }
+                Button(settings.language.text("次へ")) { page = next }
                 .keyboardShortcut(.defaultAction)
             }
         }

@@ -21,13 +21,14 @@ enum MonthlyDetailData {
 struct DetailContainerView: View {
     let content: DetailContent
     let now: Date
+    var language: AppLanguage = .english
 
     var body: some View {
         switch content {
         case .gauge(let slot):
-            DetailView(slot: slot, now: now)
+            DetailView(slot: slot, now: now, language: language)
         case .month(let data):
-            MonthDetailView(data: data, now: now)
+            MonthDetailView(data: data, now: now, language: language)
         }
     }
 }
@@ -35,6 +36,7 @@ struct DetailContainerView: View {
 struct MonthDetailView: View {
     let data: MonthlyDetailData
     let now: Date
+    let language: AppLanguage
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -53,21 +55,21 @@ struct MonthDetailView: View {
     @ViewBuilder
     private func claudeBody(_ monthly: MonthlyUsage?) -> some View {
         if let monthly {
-            Text("Claude 今月 \(TokenFormatter.compact(monthly.tokens.total)) トークン")
+            Text(language.text("%@ 今月 %@ トークン", "Claude", TokenFormatter.compact(monthly.tokens.total)))
                 .font(.headline)
                 .foregroundColor(.primary)
             let cache = monthly.tokens.cacheCreation + monthly.tokens.cacheRead
-            Text("入力 \(TokenFormatter.compact(monthly.tokens.input))・出力 \(TokenFormatter.compact(monthly.tokens.output))・キャッシュ \(TokenFormatter.compact(cache))")
+            Text(language.text("入力 %@・出力 %@・キャッシュ %@", TokenFormatter.compact(monthly.tokens.input), TokenFormatter.compact(monthly.tokens.output), TokenFormatter.compact(cache)))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
-            Text(ResetFormatter.updatedAgo(monthly.updatedAt, now: now))
+            Text(ResetFormatter.updatedAgo(monthly.updatedAt, now: now, language: language))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         } else {
-            Text("Claude 今月のトークン")
+            Text(language.text("%@ 今月のトークン", "Claude"))
                 .font(.headline)
                 .foregroundColor(.primary)
-            Text("Claude Code のログがありません")
+            Text(language.text("Claude Code のログがありません"))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
@@ -76,20 +78,20 @@ struct MonthDetailView: View {
     @ViewBuilder
     private func codexBody(_ monthly: CodexMonthlyUsage?) -> some View {
         if let monthly {
-            Text("Codex 今月 \(TokenFormatter.compact(monthly.tokens.total)) トークン")
+            Text(language.text("%@ 今月 %@ トークン", "Codex", TokenFormatter.compact(monthly.tokens.total)))
                 .font(.headline)
                 .foregroundColor(.primary)
-            Text("入力 \(TokenFormatter.compact(monthly.tokens.input))・出力 \(TokenFormatter.compact(monthly.tokens.output))・キャッシュ \(TokenFormatter.compact(monthly.tokens.cached))")
+            Text(language.text("入力 %@・出力 %@・キャッシュ %@", TokenFormatter.compact(monthly.tokens.input), TokenFormatter.compact(monthly.tokens.output), TokenFormatter.compact(monthly.tokens.cached)))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
-            Text(ResetFormatter.updatedAgo(monthly.updatedAt, now: now))
+            Text(ResetFormatter.updatedAgo(monthly.updatedAt, now: now, language: language))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         } else {
-            Text("Codex 今月のトークン")
+            Text(language.text("%@ 今月のトークン", "Codex"))
                 .font(.headline)
                 .foregroundColor(.primary)
-            Text("Codex のログがありません")
+            Text(language.text("Codex のログがありません"))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }

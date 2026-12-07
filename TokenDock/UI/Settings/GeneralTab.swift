@@ -11,19 +11,20 @@ struct GeneralTab: View {
 
     var body: some View {
         Form {
-            Picker("配置", selection: $settings.edge) {
+            LanguagePicker()
+            Picker(settings.language.text("配置"), selection: $settings.edge) {
                 ForEach(DockEdge.allCases, id: \.self) { edge in
-                    Text(edge.title).tag(edge)
+                    Text(settings.language.text(edge.title)).tag(edge)
                 }
             }
 
-            Picker("外観", selection: $settings.appearance) {
+            Picker(settings.language.text("外観"), selection: $settings.appearance) {
                 ForEach(DockAppearance.allCases, id: \.self) { appearance in
-                    Text(appearance.title).tag(appearance)
+                    Text(settings.language.text(appearance.title)).tag(appearance)
                 }
             }
 
-            LabeledContent("サイズ") {
+            LabeledContent(settings.language.text("サイズ")) {
                 VStack(alignment: .leading, spacing: 4) {
                     Slider(
                         value: Binding(
@@ -39,24 +40,36 @@ struct GeneralTab: View {
                 }
             }
 
-            Picker("バーの表示", selection: $settings.autoHide) {
-                Text("常に表示").tag(false)
-                Text("自動で隠す").tag(true)
+            Picker(settings.language.text("バーの表示"), selection: $settings.autoHide) {
+                Text(settings.language.text("常に表示")).tag(false)
+                Text(settings.language.text("自動で隠す")).tag(true)
             }
             .pickerStyle(.segmented)
 
-            Toggle("ログイン時に起動", isOn: $settings.launchAtLogin)
+            Toggle(settings.language.text("ログイン時に起動"), isOn: $settings.launchAtLogin)
 
-            Button("案内をもう一度見る") {
+            Button(settings.language.text("案内をもう一度見る")) {
                 OnboardingWindowController.shared.show(settings: settings, store: store, accounts: accounts)
             }
 
-            LabeledContent("バージョン", value: GeneralTab.version)
+            LabeledContent(settings.language.text("バージョン"), value: GeneralTab.version)
         }
         .padding(20)
     }
 
     private static var version: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
+    }
+}
+
+struct LanguagePicker: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        Picker(settings.language.text("言語 / Language"), selection: $settings.language) {
+            ForEach(AppLanguage.allCases, id: \.self) { language in
+                Text(language.name).tag(language)
+            }
+        }
     }
 }

@@ -119,7 +119,7 @@ struct DockBarView: View {
     }
 
     private var emptyMessage: some View {
-        Text("表示するゲージがありません（右クリックで設定）")
+        Text(settings.language.text("表示するゲージがありません（右クリックで設定）"))
             .font(.system(size: 10))
             .foregroundColor(.secondary)
             .multilineTextAlignment(.center)

@@ -21,27 +21,27 @@ enum ResetFormatter {
         }
     }
 
-    static func absolute(_ resetsAt: Date, calendar: Calendar) -> String {
+    static func absolute(_ resetsAt: Date, calendar: Calendar, language: AppLanguage = .japanese) -> String {
         let components = calendar.dateComponents([.month, .day, .hour, .minute], from: resetsAt)
         let month = components.month ?? 0
         let day = components.day ?? 0
         let hour = components.hour ?? 0
         let minute = components.minute ?? 0
 
-        return String(format: "%d/%d %02d:%02d にリセット", month, day, hour, minute)
+        return language.text("%d/%d %02d:%02d にリセット", month, day, hour, minute)
     }
 
-    static func updatedAgo(_ updatedAt: Date, now: Date) -> String {
+    static func updatedAgo(_ updatedAt: Date, now: Date, language: AppLanguage = .japanese) -> String {
         let seconds = Int(now.timeIntervalSince(updatedAt))
 
         if seconds < 60 {
-            return "たった今更新"
+            return language.text("たった今更新")
         } else if seconds < 3600 {
-            return "\(seconds / 60)分前に更新"
+            return language.text("%ld分前に更新", seconds / 60)
         } else if seconds < 86400 {
-            return "\(seconds / 3600)時間前に更新"
+            return language.text("%ld時間前に更新", seconds / 3600)
         } else {
-            return "\(seconds / 86400)日前に更新"
+            return language.text("%ld日前に更新", seconds / 86400)
         }
     }
 }

@@ -39,6 +39,7 @@ extension DockAppearance {
 @MainActor
 final class AppSettings: ObservableObject {
     private enum Keys {
+        static let language = "language"
         static let edge = "edge"
         static let autoHide = "autoHide"
         static let enabledGauges = "enabledGauges"
@@ -83,6 +84,10 @@ final class AppSettings: ObservableObject {
     private let loginItem: (Bool) throws -> Void
     private let loginItemStatus: () -> Bool
     private var isRevertingLaunchAtLogin = false
+
+    @Published var language: AppLanguage {
+        didSet { defaults.set(language.rawValue, forKey: Keys.language) }
+    }
 
     @Published var edge: DockEdge {
         didSet { defaults.set(edge.rawValue, forKey: Keys.edge) }
@@ -187,6 +192,7 @@ final class AppSettings: ObservableObject {
         loginItem: @escaping (Bool) throws -> Void = AppSettings.systemLoginItem,
         loginItemStatus: @escaping () -> Bool = AppSettings.systemLoginItemStatus
     ) {
+        self.language = defaults.string(forKey: Keys.language).flatMap(AppLanguage.init(rawValue:)) ?? .english
         self.defaults = defaults
         self.loginItem = loginItem
         self.loginItemStatus = loginItemStatus

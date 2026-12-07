@@ -60,7 +60,7 @@ final class DockPanelController {
         barGlassView = BarGlassView(content: barHostingView)
         barPanel.contentView = barGlassView
 
-        menuController = DockMenuController(store: store)
+        menuController = DockMenuController(store: store, settings: settings)
         let detail = self.detail
         autoHide = AutoHideController(panel: barPanel, settings: settings, onHide: { detail.dismiss() })
 
@@ -275,7 +275,7 @@ final class DockPanelController {
 
     private func showDetail(for index: Int) {
         guard let content = detailContent(at: index) else { return }
-        detail.show(content, now: store.now, slotIndex: index, edge: settings.edge, barFrame: barPanel.frame, scale: settings.scale)
+        detail.show(content, now: store.now, slotIndex: index, edge: settings.edge, barFrame: barPanel.frame, scale: settings.scale, language: settings.language)
     }
 
     // MARK: - Drag-to-move (2026-12-07 addition)
